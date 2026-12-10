@@ -1,0 +1,9 @@
+_internal/
+dist/
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+.idea/
+*.feature.cs
