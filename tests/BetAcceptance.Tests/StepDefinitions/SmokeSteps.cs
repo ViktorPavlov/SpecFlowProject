@@ -10,7 +10,7 @@ public sealed class SmokeSteps
 {
     private HttpStatusCode _statusCode;
 
-    [When("I call the health endpoint")]
+    [When(@"^I call the health endpoint$")]
     public async Task WhenICallTheHealthEndpoint()
     {
         var configuration = new ConfigurationBuilder()
@@ -26,7 +26,7 @@ public sealed class SmokeSteps
         _statusCode = response.StatusCode;
     }
 
-    [Then("the response status code should be {int}")]
+    [Then(@"^the response status code should be (\d+)$")]
     public void ThenTheResponseStatusCodeShouldBe(int expected)
     {
         ((int)_statusCode).ShouldBe(expected);
